@@ -1,0 +1,305 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Management Portal</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f2f4f8;
+        }
+
+        nav {
+            background: #243b55;
+            padding: 18px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 20px;
+            font-size: 17px;
+        }
+
+        nav a:hover {
+            color: yellow;
+        }
+
+        header {
+            text-align: center;
+            padding: 35px;
+            background: #dce8f5;
+        }
+
+        .container {
+            width: 70%;
+            margin: 25px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        input, select {
+            width: 95%;
+            padding: 12px;
+            margin: 10px 0 18px;
+        }
+
+        button {
+            padding: 12px 20px;
+            background: #243b55;
+            color: white;
+            border: none;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+
+        button:hover {
+            background: #426b91;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background: #243b55;
+            color: white;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #243b55;
+            color: white;
+        }
+
+        #message {
+            color: #243b55;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Navigation -->
+<nav>
+    <a href="#home" id="homeLink">Home</a>
+    <a href="#about" id="aboutLink">About</a>
+    <a href="#registration" id="registrationLink">Registration</a>
+    <a href="#contact" id="contactLink">Contact</a>
+</nav>
+
+<!-- Home -->
+<header id="home">
+    <h1>Welcome to Student Portal</h1>
+    <p>Student Management System</p>
+</header>
+
+<!-- About -->
+<div class="container" id="about">
+    <h2>About Us</h2>
+    <p>
+        Welcome to our Student Management Portal.
+        Register students and manage their information.
+    </p>
+</div>
+
+<!-- Registration Form -->
+<div class="container" id="registration">
+
+    <h2>Student Registration Form</h2>
+
+    <form id="studentForm">
+
+        <label>Student Name</label>
+        <input type="text" id="name"
+               placeholder="Enter Student Name" required>
+
+        <label>Email Address</label>
+        <input type="email" id="email"
+               placeholder="Enter Email" required>
+
+        <label>Mobile Number</label>
+        <input type="tel" id="mobile"
+               placeholder="Enter Mobile Number"
+               pattern="[0-9]{10}"
+               maxlength="10" required>
+
+        <label>Gender</label>
+        <select id="gender" required>
+            <option value="">Select Gender</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+        </select>
+
+        <label>Select Course</label>
+        <select id="course" required>
+            <option value="">Select Course</option>
+            <option>BSc IT</option>
+            <option>BCA</option>
+            <option>BCom</option>
+            <option>BA</option>
+        </select>
+
+        <button type="submit" id="submitBtn">
+            Register
+        </button>
+
+        <button type="reset" id="resetBtn">
+            Reset
+        </button>
+
+    </form>
+
+    <h3 id="message"></h3>
+
+</div>
+
+<!-- Student Records -->
+<div class="container">
+
+    <h2>Student Records</h2>
+
+    <input type="text" id="search"
+           placeholder="Search Student Name">
+
+    <table id="studentTable">
+
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Mobile</th>
+                <th>Gender</th>
+                <th>Course</th>
+            </tr>
+        </thead>
+
+        <tbody id="studentData">
+        </tbody>
+
+    </table>
+
+</div>
+
+<!-- Contact -->
+<div class="container" id="contact">
+    <h2>Contact Us</h2>
+    <p>Email: studentportal@gmail.com</p>
+    <p>Phone: 9876543210</p>
+</div>
+
+<!-- Footer -->
+<footer>
+    <p>Copyright 2026 Student Portal</p>
+</footer>
+
+<script>
+
+    const form = document.getElementById("studentForm");
+
+    // Registration Form
+    form.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim().toLowerCase();
+        const mobile = document.getElementById("mobile").value.trim();
+        const gender = document.getElementById("gender").value;
+        const course = document.getElementById("course").value;
+
+        const table = document.getElementById("studentData");
+        const message = document.getElementById("message");
+
+        // Check Duplicate Email and Mobile
+        const rows = table.querySelectorAll("tr");
+
+        for (let i = 0; i < rows.length; i++) {
+
+            const existingEmail =
+                rows[i].cells[1].textContent.trim().toLowerCase();
+
+            const existingMobile =
+                rows[i].cells[2].textContent.trim();
+
+            if (existingEmail === email) {
+                message.textContent = "Email already registered!";
+                return;
+            }
+
+            if (existingMobile === mobile) {
+                message.textContent = "Mobile number already registered!";
+                return;
+            }
+        }
+
+        // Create New Student Row
+        const row = document.createElement("tr");
+
+        [name, email, mobile, gender, course].forEach(function(value) {
+
+            const cell = document.createElement("td");
+
+            cell.textContent = value;
+
+            row.appendChild(cell);
+
+        });
+
+        // Add Student Record to Table
+        table.appendChild(row);
+
+        // Reset Form
+        form.reset();
+
+        // Show Success Message
+        message.textContent = "Registration Successful!";
+
+    });
+
+
+    // Reset Form Message
+    form.addEventListener("reset", function() {
+
+        document.getElementById("message").textContent = "";
+
+    });
+
+
+    // Search Student
+    document.getElementById("search").addEventListener("input", function() {
+
+        const searchValue = this.value.toLowerCase();
+
+        const rows = document.querySelectorAll("#studentData tr");
+
+        rows.forEach(function(row) {
+
+            const studentName = row.cells[0].textContent.toLowerCase();
+
+            row.style.display =
+                studentName.includes(searchValue) ? "" : "none";
+
+        });
+
+    });
+
+</script>
+
+</body>
+</html>
